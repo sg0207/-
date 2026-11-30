@@ -1,0 +1,41 @@
+web_fund_data.json
+  s_6d5f06dd7605e9::t_d031703f3b6ea0 1
+fund_list.json
+  s_6d5f06dd7605e9::t_362ae7a9421e1f 1729-1771,1773-1775,1778-1857
+  s_6d5f06dd7605e9::t_fbb7dcabccb603 1772,1776-1777
+run_all.py
+  s_6d5f06dd7605e9::t_4a440490715815 1624-1627
+  s_6d5f06dd7605e9::t_990260067f2aa9 1615
+  s_6d5f06dd7605e9::t_f094ebeb0c91b5 1404-1408,1414-1416
+  s_6d5f06dd7605e9::t_d1e6762452bffb 1372-1373,1375,1378-1389,1392
+  s_6d5f06dd7605e9::t_510d0cf738c93f 1340-1341,1343,1346-1347,1350,1352-1353,1358
+  s_6d5f06dd7605e9::t_acf817fc4188c5 1409-1413
+  s_6d5f06dd7605e9::t_8c54425056458e 1483-1500
+index.html
+  s_6d5f06dd7605e9::t_96e08231b75a64 343,507,516,555
+  s_6d5f06dd7605e9::t_9ecf6bafabc9dd 344
+  s_6d5f06dd7605e9::t_797bd4af5a4a0d 419
+  s_6d5f06dd7605e9::t_2588db2e090300 569-570
+  s_6d5f06dd7605e9::t_3caf5c84a6afc3 595
+  s_6d5f06dd7605e9::t_a31bbcc5ddfefd 563
+fund_holdings.json
+  s_6d5f06dd7605e9::t_d031703f3b6ea0 1
+december_focus.json
+  s_6d5f06dd7605e9::t_ef71e546a79c54 1-485
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "2db7d687ddcfafd563e76ab8d6b8ad2861b43b8a",
+  "prompts": {},
+  "sessions": {
+    "s_6d5f06dd7605e9": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "session-f70d209c-1b5f-4daf-930d-83eaca89113d",
+        "model": "codefuse_official_channel/DeepSeek-V4.1-Flash-1017"
+      },
+      "human_author": "沈光 <shenguang@U-M9LL2044-2150.local>"
+    }
+  }
+}
