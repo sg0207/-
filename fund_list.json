@@ -1726,5 +1726,134 @@
     "category2": "固收",
     "category3": "低波固收",
     "initial_share": "否"
+  },
+  {
+    "code": "019396",
+    "name": "博时双月乐60天持有期A",
+    "category1": "公募稳健",
+    "category2": "固收",
+    "category3": "低波固收",
+    "initial_share": "是"
+  },
+  {
+    "code": "019397",
+    "name": "博时双月乐60天持有期C",
+    "category1": "公募稳健",
+    "category2": "固收",
+    "category3": "低波固收",
+    "initial_share": "否"
+  },
+  {
+    "code": "022648",
+    "name": "博时月月兴30天持有期债券A",
+    "category1": "公募稳健",
+    "category2": "固收",
+    "category3": "低波固收",
+    "initial_share": "是"
+  },
+  {
+    "code": "022649",
+    "name": "博时月月兴30天持有期债券C",
+    "category1": "公募稳健",
+    "category2": "固收",
+    "category3": "低波固收",
+    "initial_share": "否"
+  },
+  {
+    "code": "100029",
+    "name": "富国天成红利混合",
+    "category1": "大权益",
+    "category2": "主动权益",
+    "category3": "价值",
+    "initial_share": "是"
+  },
+  {
+    "code": "100030",
+    "name": "富国天成红利混合(后端)",
+    "category1": "大权益",
+    "category2": "主动权益",
+    "category3": "价值",
+    "initial_share": "否",
+    "fallback_code": "100029"
+  },
+  {
+    "code": "014305",
+    "name": "华泰柏瑞中证500指数增强型证券投资基金A",
+    "category1": "大权益",
+    "category2": "被动权益",
+    "category3": "指数增强",
+    "initial_share": "是"
+  },
+  {
+    "code": "014306",
+    "name": "华泰柏瑞中证500指数增强型证券投资基金C",
+    "category1": "大权益",
+    "category2": "被动权益",
+    "category3": "指数增强",
+    "initial_share": "否"
+  },
+  {
+    "code": "009536",
+    "name": "汇添富稳健增益一年持有A",
+    "category1": "大稳健",
+    "category2": "固收+",
+    "category3": "低波固收+",
+    "initial_share": "是"
+  },
+  {
+    "code": "011945",
+    "name": "汇添富稳健增益一年持有C",
+    "category1": "大稳健",
+    "category2": "固收+",
+    "category3": "低波固收+",
+    "initial_share": "否"
+  },
+  {
+    "code": "017085",
+    "name": "南方浩祥3个月持有期债券（FOF）A",
+    "category1": "大稳健",
+    "category2": "固收+",
+    "category3": "低波固收+",
+    "initial_share": "是"
+  },
+  {
+    "code": "023983",
+    "name": "南方浩祥3个月持有期债券（FOF）C",
+    "category1": "大稳健",
+    "category2": "固收+",
+    "category3": "低波固收+",
+    "initial_share": "否"
+  },
+  {
+    "code": "021757",
+    "name": "中欧沪深300指数量化增强A",
+    "category1": "大权益",
+    "category2": "被动权益",
+    "category3": "指数增强",
+    "initial_share": "是"
+  },
+  {
+    "code": "021758",
+    "name": "中欧沪深300指数量化增强C",
+    "category1": "大权益",
+    "category2": "被动权益",
+    "category3": "指数增强",
+    "initial_share": "否"
+  },
+  {
+    "code": "024359",
+    "name": "中欧上证科创板综合指数增强A",
+    "category1": "大权益",
+    "category2": "被动权益",
+    "category3": "指数增强",
+    "initial_share": "是"
+  },
+  {
+    "code": "024360",
+    "name": "中欧上证科创板综合指数增强C",
+    "category1": "大权益",
+    "category2": "被动权益",
+    "category3": "指数增强",
+    "initial_share": "否"
   }
 ]

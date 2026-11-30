@@ -1337,22 +1337,25 @@ def _pct(cr):
     return round(cr * 100, 2) if cr is not None else None
 
 
-def load_october_focus():
-    path = os.path.join(BASE_DIR, 'october_focus.json')
+def load_december_focus():
+    path = os.path.join(BASE_DIR, 'december_focus.json')
     if not os.path.exists(path):
-        return []
+        return [], []
     with open(path, 'r', encoding='utf-8') as f:
         raw = json.load(f)
-    # 兼容两种格式：字符串列表 或 {"name": ...} 对象列表
-    names = []
+    # 兼容两种格式：字符串列表 或 {"code": ..., "name": ...} 对象列表
+    codes, names = [], []
     for item in raw:
         if isinstance(item, dict):
+            c = item.get('code')
             n = item.get('name')
+            if c:
+                codes.append(str(c).strip())
             if n:
                 names.append(n)
         elif isinstance(item, str):
             names.append(item)
-    return names
+    return codes, names
 
 
 def normalize_base(name):
@@ -1366,24 +1369,27 @@ def get_share_class(name):
     return m.group(1) if m else 'A'
 
 
-def mark_october_focus(combined, oct_names):
-    if not oct_names:
+def mark_december_focus(combined, dec_codes, dec_names):
+    if not dec_codes and not dec_names:
         return combined
+    code_set = set(dec_codes)
     matched_count = 0
     for fund in combined:
-        fb = normalize_base(fund['name'])
-        fsc = get_share_class(fund['name'])
-        matched = False
-        for sn in oct_names:
-            sb = normalize_base(sn)
-            ssc = get_share_class(sn)
-            if (fb in sb or sb in fb) and fsc == ssc:
-                matched = True
-                break
-        fund['is_october_focus'] = matched
+        # 优先按基金代码精确匹配
+        matched = fund['code'] in code_set
+        if not matched:
+            fb = normalize_base(fund['name'])
+            fsc = get_share_class(fund['name'])
+            for sn in dec_names:
+                sb = normalize_base(sn)
+                ssc = get_share_class(sn)
+                if (fb in sb or sb in fb) and fsc == ssc:
+                    matched = True
+                    break
+        fund['is_december_focus'] = matched
         if matched:
             matched_count += 1
-    print(f'  10月重点资产标记: {matched_count}/{len(combined)}')
+    print(f'  12月重点资产标记: {matched_count}/{len(combined)}')
     return combined
 
 
@@ -1394,6 +1400,19 @@ def merge_all_data(fund_list, extra_data, holdings_data, profiles_data):
     codes = [f['code'] for f in fund_list]
     fund_info = {f['code']: f for f in fund_list}
     print(f'  基金数量: {len(codes)}')
+
+    # ── 后端份额回退：无独立数据的份额复用主份额数据 ──
+    fallback_map = {f['code']: f['fallback_code'] for f in fund_list if f.get('fallback_code')}
+    for code, fb in fallback_map.items():
+        if code not in extra_data and fb in extra_data:
+            extra_data[code] = extra_data[fb]
+        # 持仓为空时也回退到主份额
+        hd = holdings_data.get(code) or {}
+        if not (hd.get('stocks') or hd.get('bonds') or hd.get('fofs') or hd.get('holdings')):
+            if fb in holdings_data:
+                holdings_data[code] = holdings_data[fb]
+        if code not in profiles_data and fb in profiles_data:
+            profiles_data[code] = profiles_data[fb]
 
     # ── 抓取 NAV ──
     print('  抓取净值数据...')
@@ -1460,6 +1479,24 @@ def merge_all_data(fund_list, extra_data, holdings_data, profiles_data):
         if (i + 1) % 20 == 0 or (i + 1) == len(codes):
             print(f'    规模规则进度: {i + 1}/{len(codes)}')
     print(f'  规模规则成功: {len(basic_data)}/{len(codes)}, 失败: {len(basic_failed)}')
+
+    # ── 后端份额回退：抓取失败时复用主份额的净值/涨幅/规模数据 ──
+    for code, fb in fallback_map.items():
+        if code not in nav_data and fb in nav_data:
+            nav_data[code] = nav_data[fb]
+            if code in nav_failed:
+                nav_failed.remove(code)
+            print(f'  {code} 复用 {fb} 的净值数据')
+        if code not in period_data and fb in period_data:
+            period_data[code] = period_data[fb]
+            if code in pi_failed:
+                pi_failed.remove(code)
+            print(f'  {code} 复用 {fb} 的阶段涨幅数据')
+        if code not in basic_data and fb in basic_data:
+            basic_data[code] = basic_data[fb]
+            if code in basic_failed:
+                basic_failed.remove(code)
+            print(f'  {code} 复用 {fb} 的规模规则数据')
 
     def _fmt_scale(v):
         if v is None:
@@ -1575,7 +1612,7 @@ def merge_all_data(fund_list, extra_data, holdings_data, profiles_data):
             'redeem_rate_tiers': bi.get('redeem_rate_tiers', []),
             'fund_type': bi.get('fund_type', ''),
             'risk_level': bi.get('risk_level', ''),
-            'is_october_focus': False,
+            'is_december_focus': False,
             'score': score_map.get(code),
         })
 
@@ -1584,10 +1621,10 @@ def merge_all_data(fund_list, extra_data, holdings_data, profiles_data):
     cat3s = sorted(set(f['category3'] for f in combined if f['category3']))
     categories = {'level2': cat2s, 'level3': cat3s}
 
-    # 10月重点标记
-    print('  标记10月重点资产...')
-    oct_names = load_october_focus()
-    combined = mark_october_focus(combined, oct_names)
+    # 12月重点标记
+    print('  标记12月重点资产...')
+    dec_codes, dec_names = load_december_focus()
+    combined = mark_december_focus(combined, dec_codes, dec_names)
 
     # 输出主数据（不含 nav_history，减少文件体积加速加载）
     # updated_at 记录本次数据生成时间（即工作流实际更新时间），转北京时间(UTC+8)，供首页展示
