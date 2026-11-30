@@ -22,6 +22,10 @@ fund_holdings.json
   s_6d5f06dd7605e9::t_d031703f3b6ea0 1
 december_focus.json
   s_6d5f06dd7605e9::t_ef71e546a79c54 1-485
+fund_extra_data.json
+  s_6d5f06dd7605e9::t_646d1ffb9e0f60 1
+fund_profiles.json
+  s_6d5f06dd7605e9::t_646d1ffb9e0f60 1
 ---
 {
   "schema_version": "authorship/3.0.0",
