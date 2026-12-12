@@ -1,0 +1,19 @@
+.github/workflows/update-data.yml
+  s_6d5f06dd7605e9::t_ada3654118f4e7 4-5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b55a16448d828f0491cfed073410ab26278a667d",
+  "prompts": {},
+  "sessions": {
+    "s_6d5f06dd7605e9": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "session-f70d209c-1b5f-4daf-930d-83eaca89113d",
+        "model": "codefuse_official_channel/DeepSeek-V4.1-Flash-1017"
+      },
+      "human_author": "沈光 <shenguang@U-M9LL2044-2150.local>"
+    }
+  }
+}
